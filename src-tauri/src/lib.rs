@@ -1,7 +1,9 @@
 #[cfg(target_os = "macos")]
 mod app_nap;
+mod db;
 mod panel;
 mod plugin_engine;
+mod project_commands;
 mod tray;
 #[cfg(target_os = "macos")]
 mod webkit_config;
@@ -496,7 +498,10 @@ pub fn run() {
             start_probe_batch,
             list_plugins,
             get_log_path,
-            update_global_shortcut
+            update_global_shortcut,
+            project_commands::get_projects,
+            project_commands::add_project,
+            project_commands::remove_project
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
@@ -520,6 +525,11 @@ pub fn run() {
             let app_data_dir = app.path().app_data_dir().expect("no app data dir");
             let resource_dir = app.path().resource_dir().expect("no resource dir");
             log::debug!("app_data_dir: {:?}", app_data_dir);
+
+            let db_conn = db::init_db().expect("failed to initialize database");
+            app.manage(db::DbState {
+                conn: Mutex::new(db_conn),
+            });
 
             let (_, plugins) = plugin_engine::initialize_plugins(&app_data_dir, &resource_dir);
             app.manage(Mutex::new(AppState {
