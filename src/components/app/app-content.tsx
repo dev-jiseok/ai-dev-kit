@@ -5,6 +5,7 @@ import { SettingsPage } from "@/pages/settings"
 import { ConversationsPage } from "@/pages/conversations"
 import { SkillsPage } from "@/pages/skills"
 import { ProjectSelector } from "@/components/project-selector"
+import { SwitchSuggestionBanner } from "@/components/switch-suggestion"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { DisplayPluginState } from "@/hooks/app/use-app-plugin-views"
 import type { SettingsPluginState } from "@/hooks/app/use-settings-plugin-list"
@@ -118,6 +119,7 @@ export function AppContent({
           </div>
         )}
 
+        {activeTab === "usage" && <SwitchSuggestionBanner />}
         {activeTab === "usage" && (
           <OverviewPage
             plugins={displayPlugins}
