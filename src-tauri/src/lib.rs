@@ -6,6 +6,7 @@ mod db;
 mod panel;
 mod plugin_engine;
 mod project_commands;
+mod skill_commands;
 mod tray;
 #[cfg(target_os = "macos")]
 mod webkit_config;
@@ -510,7 +511,10 @@ pub fn run() {
             conversation_commands::update_conversation,
             conversation_commands::import_conversation,
             conversation_commands::export_conversation,
-            conversation_commands::share_conversation
+            conversation_commands::share_conversation,
+            skill_commands::get_skills,
+            skill_commands::import_skills,
+            skill_commands::sync_skill
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
