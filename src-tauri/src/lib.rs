@@ -8,6 +8,7 @@ mod plugin_engine;
 mod project_commands;
 mod skill_commands;
 mod tray;
+mod usage_commands;
 #[cfg(target_os = "macos")]
 mod webkit_config;
 
@@ -514,7 +515,9 @@ pub fn run() {
             conversation_commands::share_conversation,
             skill_commands::get_skills,
             skill_commands::import_skills,
-            skill_commands::sync_skill
+            skill_commands::sync_skill,
+            usage_commands::get_usage_status,
+            usage_commands::suggest_switch
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
