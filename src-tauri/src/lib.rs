@@ -1,5 +1,7 @@
 #[cfg(target_os = "macos")]
 mod app_nap;
+mod bridge;
+mod conversation_commands;
 mod db;
 mod panel;
 mod plugin_engine;
@@ -501,7 +503,14 @@ pub fn run() {
             update_global_shortcut,
             project_commands::get_projects,
             project_commands::add_project,
-            project_commands::remove_project
+            project_commands::remove_project,
+            conversation_commands::get_conversations,
+            conversation_commands::get_conversation_detail,
+            conversation_commands::delete_conversation,
+            conversation_commands::update_conversation,
+            conversation_commands::import_conversation,
+            conversation_commands::export_conversation,
+            conversation_commands::share_conversation
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
